@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include <iostream>
+#include <string>
 using namespace std;
 
 struct Bar{
@@ -12,6 +12,14 @@ struct Bar{
     int absStart;
     int absEnd;
     int column;
+};
+
+struct button{
+    string name;
+    int posX;
+    int posY;
+    int width = 10;
+    int height = 5;
 };
 
 const vector<string> Month = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
