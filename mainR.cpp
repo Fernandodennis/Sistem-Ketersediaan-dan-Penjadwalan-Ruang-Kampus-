@@ -1,21 +1,15 @@
 #include "raylib.h"
+#include <iostream>
+using namespace std;
 
 int main(){
     InitWindow(800, 450, "test window");
     SetTargetFPS(60);
-    int a = 0;
-    int b = 0;
-    int c = 0;
-
+    //state initializations here, for ui, buttons, etc
     while(!WindowShouldClose()){
-        if(a<100){
-            a+=4;
-            b+=5;
-            c+=1;
-        }
+        //processes soon here, funcs, etc
         BeginDrawing();
-            ClearBackground(RAYWHITE);
-            DrawText("It all starts here", a, b, c, RED);
+            //rendering bars, ui, etc
         EndDrawing();
     }
 
