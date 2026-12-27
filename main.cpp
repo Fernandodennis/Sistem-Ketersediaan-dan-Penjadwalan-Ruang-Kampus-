@@ -109,12 +109,13 @@ void mainMenu(vector<Bar>& mainBar, const vector<string> &month){
     }
 }//current interface for prototyping
 
+/*
 int main(){
     vector<Bar> mainBar;
     mainMenu(mainBar, Month);
     return 0;
 }
-
+*/
 
 //devlog: bar length done
 // next to be developed is column
