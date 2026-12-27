@@ -1,15 +1,15 @@
 #include "raylib.h"
-#include <iostream>
+#include "parser.hpp"
 using namespace std;
 
 int main(){
     InitWindow(800, 450, "test window");
     SetTargetFPS(60);
-    //state initializations here, for ui, buttons, etc
+    button add{"Insert New Data", 100, 100, 250, 50};
     while(!WindowShouldClose()){
         //processes soon here, funcs, etc
         BeginDrawing();
-            //rendering bars, ui, etc
+            DrawRectangle(add.posX, add.posY, add.width, add.height, SKYBLUE);
         EndDrawing();
     }
 
