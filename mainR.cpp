@@ -2,14 +2,27 @@
 #include "parser.hpp"
 using namespace std;
 
+vector<button> initButtons = {
+    {"Insert New Data", 100, 100, 250, 50},
+};
+
+void makeButton(vector<button>& button){
+    for(int i=0; i<button.size(); i++){
+        int twidth = MeasureText(button[i].name.c_str(), fontsize);
+        DrawRectangle(button[i].posX, button[i].posY, button[i].width, button[i].height, button[i].color);
+        DrawText(button[i].name.c_str(), button[i].posX+(button[i].width-twidth)/2, button[i].posY+(button[i].height-fontsize)/2, fontsize, button[i].textC);
+    }
+}
+
 int main(){
-    InitWindow(800, 450, "test window");
+    int h = GetMonitorHeight(0);int w = GetMonitorWidth(0);
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
+    InitWindow(h, w, "test window");
     SetTargetFPS(60);
-    button add{"Insert New Data", 100, 100, 250, 50};
     while(!WindowShouldClose()){
         //processes soon here, funcs, etc
         BeginDrawing();
-            DrawRectangle(add.posX, add.posY, add.width, add.height, SKYBLUE);
+            makeButton(initButtons);
         EndDrawing();
     }
 
