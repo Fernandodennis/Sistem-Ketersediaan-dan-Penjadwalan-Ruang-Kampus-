@@ -3,29 +3,36 @@
 using namespace std;
 
 vector<button> initButtons = {
-    {"Insert New Data", 100, 100, 250, 50},
+    {"Insert New Data", 1100, 650, 250, 50},
+    {"Delete Data", 850, 650, 250, 50},
+    {"Edit Data", 600, 650, 250, 50}
 };
 
 void makeButton(vector<button>& button){
+    int h = GetScreenHeight();
+    int w = GetScreenWidth();
     for(int i=0; i<button.size(); i++){
         int twidth = MeasureText(button[i].name.c_str(), fontsize);
-        DrawRectangle(button[i].posX, button[i].posY, button[i].width, button[i].height, button[i].color);
-        DrawText(button[i].name.c_str(), button[i].posX+(button[i].width-twidth)/2, button[i].posY+(button[i].height-fontsize)/2, fontsize, button[i].textC);
+        int x = w - button[i].width - button[i].posX;
+        int y = h - button[i].height - button[i].posY;
+        DrawRectangle(x, y, button[i].width, button[i].height, button[i].color);
+        DrawText(button[i].name.c_str(), x+(button[i].width-twidth)/2, y+(button[i].height-fontsize)/2, fontsize, button[i].textC);
     }
 }
 
 int main(){
-    int h = GetMonitorHeight(0);int w = GetMonitorWidth(0);
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-    InitWindow(h, w, "test window");
+    InitWindow(width, height, "Event Manager");
     SetTargetFPS(60);
     while(!WindowShouldClose()){
         //processes soon here, funcs, etc
         BeginDrawing();
+            ClearBackground(BLUE);
             makeButton(initButtons);
         EndDrawing();
     }
 
+    CloseWindow();
     return 0;
 }
 

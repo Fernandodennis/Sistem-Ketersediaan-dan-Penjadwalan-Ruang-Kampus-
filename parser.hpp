@@ -26,6 +26,8 @@ struct button{
     Color textC = BLACK;
 };
 
+const int height = GetScreenHeight();
+const int width = GetScreenWidth();
 const int fontsize = 20;
 const vector<string> Month = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
 void calcAbsDate(const Bar& bar, int& absA, int& absB);
